@@ -66,7 +66,10 @@ window.onload = () => {
     "drop",
     (evento) => {
       evento.preventDefault(); // ¡¡IMPORTANTE!! -> previene el funcionamiento por defecto (sólo es necesario en versiones antiguas).
-      if (evento.target.classList.contains("soltable")) {
+      if (
+        evento.target.classList.contains("soltable") ||
+        evento.target.classList.contains("feo")
+      ) {
         console.log(`Soltado en ${evento.target.className}`);
 
         evento.target.appendChild(
@@ -77,7 +80,7 @@ window.onload = () => {
     false,
   );
 
-  /*   document.getElementById("zona_sin_arrastrar").addEventListener(
+  document.getElementById("zona_sin_arrastrar").addEventListener(
     "dragstart",
     (evento) => {
       // Se añade una nueva entrada en dataTransfer.
@@ -85,5 +88,5 @@ window.onload = () => {
       evento.dataTransfer.setData("nombre", evento.target.localName);
     },
     false,
-  ); */
+  );
 }; // Fin del window.onload.
