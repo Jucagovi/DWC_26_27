@@ -13,6 +13,10 @@ const dispositivos = [
     accesorios: [
       { tipo: "Ratón", inalambrico: true },
       { tipo: "Funda", inalambrico: false },
+      { tipo: "Funda", inalambrico: false },
+      { tipo: "Funda", inalambrico: false },
+      { tipo: "Funda", inalambrico: false },
+      { tipo: "Funda", inalambrico: false },
     ],
   },
   {
@@ -162,4 +166,4 @@ const dispositivos = [
   },
 ];
 
-export {dispositivos};
+export { dispositivos };

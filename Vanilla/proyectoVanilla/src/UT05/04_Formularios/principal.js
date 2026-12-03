@@ -42,7 +42,7 @@ window.onload = () => {
 
   const radioButton = document.getElementById("radioBoton");
 
-  radioButton.addEventListener("change", (evento) => {
+  /*  radioButton.addEventListener("change", (evento) => {
     // Se seleccionan las opciones del option.
     const radios = document.getElementsByName("pregunta");
     // Se recorren todos los elementos agrupados.
@@ -53,11 +53,11 @@ window.onload = () => {
         break;
       }
     }
-  });
+  }); */
 
   // Opción con querySelector (más precisa).
 
-  /* radioButton.addEventListener("change", () => {
+  radioButton.addEventListener("change", () => {
     const radioSeleccionado = document.querySelector(
       'input[name="pregunta"]:checked',
     );
@@ -65,33 +65,12 @@ window.onload = () => {
     if (radioSeleccionado) {
       console.log(`Valor del elemento marcado: ${radioSeleccionado.value}.`);
     }
-  }); */
-
-  //
+  });
 
   // CheckBox (múltiple selección).
-  /*   const checkBox = document.getElementById("cajaBoton");
-  checkBox.addEventListener(
-    "change",
-    (evento) => {
-      // Se seleccionan todos los elementos agrupados.
-      let checkBox = document.getElementsByName("preguntaC");
-      // Variable para los elementos seleccionados.
-      var marcados = "";
-      for (let i = 0; i < checkBox.length; i++) {
-        // Si está marcado lo añado a la variable.
-        if (checkBox[i].checked === true) {
-          marcados += `${checkBox[i].value} `;
-        }
-      }
-      console.log(`Valores del elemento marcados ${marcados}.`);
-    },
-    false,
-  ); */
-
   const checkBox = document.getElementById("cajaBoton");
 
-  checkBox.addEventListener("change", (evento) => {
+  /*  checkBox.addEventListener("change", (evento) => {
     // Se seleccionan todos los elementos agrupados.
     const checkBoxes = document.getElementsByName("caracteristicas");
     // Variable para los elementos seleccionados.
@@ -105,10 +84,10 @@ window.onload = () => {
     }
 
     console.log(`Valores de los elementos marcados: ${marcados}.`);
-  });
+  }); */
 
   // Con querySelectorAll.
-  /*  checkBox.addEventListener("change", (evento) => {
+  checkBox.addEventListener("change", (evento) => {
     let marcados = [];
 
     document
@@ -118,14 +97,14 @@ window.onload = () => {
       });
 
     console.log(`Valores de los elementos marcados: ${marcados.join(" ")}.`);
-  }); */
+  });
 
   // Select (única selección).
   // La propiedad selectedIndex contiene la posición del array <options> seleccionada o -1 si no hay seleccionada ninguna.
   const seleccion = document.getElementById("selectAprobar");
   // Cada <select> contiene un HTMLCollection con los <option> que contiene.
 
-  //console.log(seleccion.options);
+  console.log(seleccion.options);
 
   seleccion.addEventListener("change", (evento) => {
     const select = evento.target;
