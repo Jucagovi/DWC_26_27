@@ -47,7 +47,7 @@ window.onload = () => {
      * Mostrar toda la información de la base de datos.
      *********************************************************************/
 
-    /* console.log("**** Contenido de la base de datos localStorage ****");
+    /*  console.log("**** Contenido de la base de datos localStorage ****");
     for (let i = localStorage.length - 1; i >= 0; i--) {
       console.log(
         `${localStorage.key(i)} : ${localStorage.getItem(localStorage.key(i))}`,
@@ -86,12 +86,15 @@ window.onload = () => {
       },
     ];
 
-    /* localStorage.setItem("usuarios", JSON.stringify(feos));
+    const usuarios_cadena = JSON.stringify(feos);
+    localStorage.setItem("usuarios", usuarios_cadena);
+    console.log(usuarios_cadena);
     console.log(localStorage);
 
     let usuarios = JSON.parse(localStorage.getItem("usuarios"));
     // Se lleva la lógica de pintado a una función (principio de modularidad).
-    datos.innerHTML = pintarUsuariosJSON(usuarios); */
+    console.log(usuarios);
+    datos.innerHTML = pintarUsuariosJSON(usuarios);
 
     /*********************************************************************
      *

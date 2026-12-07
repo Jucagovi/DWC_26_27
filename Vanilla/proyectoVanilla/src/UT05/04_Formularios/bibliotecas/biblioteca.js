@@ -16,7 +16,7 @@
 
 const validarFormulario = () => {
   //var expNombre = new RegExp("^[a-zA-Z][a-zA-Z0-9-_.]{2,20}$");
-  const expNombre = /^[a-zA-Z][a-zA-Z0-9-_\.]{2,20}$/;
+  const expNombre = /^[a-zA-Z][a-zA-Z0-9-_\.]{2,19}$/;
   let nombre = document.getElementById("nombre");
   if (expNombre.test(nombre.value)) {
     document.getElementById("error").innerHTML = "El nombre es correcto.";
