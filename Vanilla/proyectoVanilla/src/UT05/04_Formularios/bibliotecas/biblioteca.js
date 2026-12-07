@@ -20,11 +20,11 @@ const validarFormulario = () => {
   let nombre = document.getElementById("nombre");
   if (expNombre.test(nombre.value)) {
     document.getElementById("error").innerHTML = "El nombre es correcto.";
-    // Envío el formulario con formulario.submit o lo gestiono a través de una función.
+    // Se envía el formulario con formulario.submit o lo se gestiona a través de una función.
   } else {
     document.getElementById("error").innerHTML =
       "Escriba un nombre con entre 3 y 20 caracteres y debe comenzar con una letra.";
-    // No envío el formulario.
+    // No se envía el formulario.
   }
   // ¿Qué está haciendo mal esta función?
 };

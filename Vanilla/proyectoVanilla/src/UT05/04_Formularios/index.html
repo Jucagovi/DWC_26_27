@@ -11,34 +11,6 @@
       id="frmClnt"
       action="./página_que_procesa_información.php"
     >
-      <fieldset id="infoPersonal">
-        <legend>Acceso al formulario</legend>
-        <p>
-          <!-- **********************************************************************
-            En JSX el atributo for hay que renombrarlo a htmlFor 
-         ********************************************************************** -->
-          <label for="nombre">Nombre</label>
-          <input
-            type="text"
-            name="nombre"
-            id="nombre"
-            placeholder="Escribe tu nombre..."
-          />
-        </p>
-        <p>
-          <label for="email">Email</label>
-          <input
-            type="email"
-            name="correo"
-            id="email"
-            placeholder="Escribe tu correo..."
-          />
-        </p>
-        <p>
-          <input type="button" id="aceptar" value="Aceptar" />
-        </p>
-        <p id="error"></p>
-      </fieldset>
       <fieldset id="radioBoton">
         <legend>Radio</legend>
         <input type="radio" id="preguntaSI" name="pregunta" value="sí" />
@@ -100,6 +72,34 @@
           aparecen y hay que pulsar la tecla Ctrl para hacer selección (no es
           nada amigable para el usuario).
         </p>
+      </fieldset>
+      <fieldset id="infoPersonal">
+        <legend>Control de los datos</legend>
+        <p>
+          <!-- **********************************************************************
+            En JSX el atributo for hay que renombrarlo a htmlFor 
+         ********************************************************************** -->
+          <label for="nombre">Nombre</label>
+          <input
+            type="text"
+            name="nombre"
+            id="nombre"
+            placeholder="Escribe tu nombre..."
+          />
+        </p>
+        <p>
+          <label for="email">Email</label>
+          <input
+            type="email"
+            name="correo"
+            id="email"
+            placeholder="Escribe tu correo..."
+          />
+        </p>
+        <p>
+          <input type="button" id="aceptar" value="Aceptar" />
+        </p>
+        <p id="error"></p>
       </fieldset>
     </form>
     <!--  **********************************************************************

@@ -135,9 +135,19 @@ window.onload = () => {
     false,
   );
 
-  // ************** Validar un formulario con onSubmit. ************** */
-
-  // <form onSubmit="return validarFormulario();" action='web_procesa_datos.php'> -> Evitar a toda costa.
+  /*********************************************************************
+   *
+   * Validación de la información de un formulario.
+   *
+   *  -> Validar un formulario con onSubmit -> ¡¡¡Evitar a toda costa!!!
+   *      <form onSubmit="return validarFormulario();" action='web_procesa_datos.php'>
+   *
+   *  -> De esta tarea nos encargaremos nosotros:
+   *    -> si se usa un <button> dentro de un <form>, su tipo predeterminado es submit (evitar o preventDefault() ).
+   *      -> <button type="button">Enviar datos</button> (type="button" evita el submit)
+   *      -> <input type="button">Enviar datos</input> (mejor opción para no confundirse)
+   *
+   ********************************************************************/
 
   const boton = document.getElementById("aceptar");
   boton.addEventListener(
