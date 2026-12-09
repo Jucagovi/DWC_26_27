@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link href="./css/estilo.css" rel="stylesheet" type="text/css" />
+    <title>Almacenamiento con loclaStorage</title>
+  </head>
+  <body>
+    <div id="info" class="borde"></div>
+    <div id="acciones" class="borde"></div>
+   
+      <div id="formularo" class="borde">
+        <form name="jugadores">
+         
+          <label for="nombre">Nombre</label>
+          <input
+            type="text"
+            name="nombre"
+            id="nombre"
+            placeholder="Nombre..."
+          />
+          <label for="apellidos">Apellidos</label>
+          <input
+            type="text"
+            name="apellidos"
+            id="apellidos"
+            plceholder="Apellidos..."
+          />
+          <select id="posicion">
+            <option value="Base">Base</option>
+            <option value="Escolta">Escolta</option>
+            <option value="Alero">Alero</option>
+          </select>
+          <input id="guardar" type="button" value="Guardar" />
+        </form>
+      </div>
+      <div id="listado" class="borde">
+
+        
+
+      </div>
+    </div>
+
+    <script type="module" src="./principal.js"></script>
+  </body>
+</html>
