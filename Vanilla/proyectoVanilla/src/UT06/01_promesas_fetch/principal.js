@@ -32,7 +32,7 @@ window.onload = () => {
 
   // Se simula un retraso a través de setTimeOut().
 
-  /*  console.log(`A. Se va a sumar uno a la variable feo que es ${feo}.`);
+  /* console.log(`A. Se va a sumar uno a la variable feo que es ${feo}.`);
   setTimeout(() => {
     feo++;
     console.log(`B. Proceso terminado.`);
@@ -68,7 +68,7 @@ window.onload = () => {
 
   // Se imprime el objeto de tipo promise.
 
-  /*  console.log(promesa_fea);
+  /* console.log(promesa_fea);
   console.log(promesa_fea.value); // undefined --> Hay que consumir esa promesa. */
 
   // Se consume el contenido del objeto promise.
@@ -80,8 +80,8 @@ window.onload = () => {
   /***************************************************************************
    *  Arreglando el código con una promise (con resolve)
    ***************************************************************************/
-
-  /* const promesa = new Promise((resolver) => {
+  /* 
+  const promesa = new Promise((resolver) => {
     setTimeout(() => {
       feo++;
       console.log(`B. Proceso terminado`);
@@ -98,9 +98,9 @@ window.onload = () => {
    * Promesa con resolve y reject
    ***************************************************************************/
 
-  //feo = "burro"; // Se cambia el valor para que falle.
+  /*  feo = "burro"; // Se cambia el valor para que falle.
 
-  /* const promesa = new Promise((resolver, rechazar) => {
+  const promesa = new Promise((resolver, rechazar) => {
     setTimeout(() => {
       if (feo++) {
         console.log(`B. Proceso terminado`);
@@ -109,9 +109,9 @@ window.onload = () => {
         rechazar(new Error("El valor de feo no es válido.")); // Se rechaza la respuesta.
       }
     }, 1000);
-  });
+  }); */
 
-  console.log(`A. Se va a sumar uno a la variable feo = ${feo}`);
+  /*   console.log(`A. Se va a sumar uno a la variable feo = ${feo}`);
   promesa
     .then((datos) => {
       console.log(`C. El valor de feo es: ${datos}`);
@@ -127,7 +127,7 @@ window.onload = () => {
    *
    * API fetch (solicitudes externas al objeto document).
    *
-   *    fetch(acceso).then(respuesta)[.then(datos)].catch(error);
+   *    fetch(acceso).then(respuesta).catch(error);
    *
    *  Parámetros:
    *    acceso    --> origen de los datos (url, API, JSON...) y
@@ -149,8 +149,9 @@ window.onload = () => {
   // Fuentes de obtención de datos.
   const fichero = "./assets/feos.json";
   const fichero_falso = "guapos.json";
-  const url = "https://swapi.info/api/planets";
+  //const url = "https://swapi.info/api/planets";
   //const url = "http://swapi.py4e.com/api/planets"; // Alternativa por si falla el servidor.
+  const url = "https://swapi.dev/api/planets";
 
   /***************************************************************************
    * Petición fuera del objeto window (pero en el mismo servidor).
@@ -181,7 +182,7 @@ window.onload = () => {
    * Gestión de errores.
    ***************************************************************************/
 
-  /* fetch(fichero_falso)
+  /*  fetch(fichero_falso)
     .then((respuesta) => {
       console.log(respuesta);
       return respuesta.json(); // Esta conversión dará error.
@@ -198,18 +199,44 @@ window.onload = () => {
   /***************************************************************************
    * Petición a un servidor externo.
    ***************************************************************************/
-
-  /* fetch(url)
+  fetch(url)
     .then((respuesta) => {
       console.log("Conexión realizada con éxito.");
-      console.log(respuesta);
+      //console.log(respuesta);
       //return respuesta.text();
       return respuesta.json();
     })
     .then((datos) => {
       console.log("Mostrando los datos...");
-      console.log(datos);
-    }); */
+      console.log(datos.results);
+      // Esto es una función en biblioteca.js.
+      let texto = "";
+      datos.results.forEach((planeta) => {
+        texto += `<h3>${planeta.name}</h3>`;
+      });
+      planetas.insertAdjacentHTML("beforeend", texto);
+    });
+
+  // Función para traer cualquier dato.
+  const traerDatos = (url, destino) => {
+    fetch(url)
+      .then((respuesta) => {
+        console.log("Conexión realizada con éxito.");
+        //console.log(respuesta);
+        //return respuesta.text();
+        return respuesta.json();
+      })
+      .then((datos) => {
+        console.log("Mostrando los datos...");
+        console.log(datos.results);
+        // Esto es una función en biblioteca.js.
+        let texto = "";
+        datos.results.forEach((planeta) => {
+          texto += `<h3>${planeta.name}</h3>`;
+        });
+        destino.insertAdjacentHTML("beforeend", texto);
+      });
+  };
 
   // ¿Y si quiero mostrarlos en el DOM?
 
