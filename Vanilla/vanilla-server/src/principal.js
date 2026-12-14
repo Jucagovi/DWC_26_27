@@ -9,6 +9,8 @@ import {
   insertarAlumno,
 } from "./js/bibliotecasAPI.js";
 
+import { dibujarAlumnos } from "./js/bibliotecasDOM.js";
+
 window.onload = () => {
   // Constantes con los punto de acceso a datos (endpoints).
   const API_ALUMNOS = "http://localhost:3000/alumnos";
@@ -23,18 +25,46 @@ window.onload = () => {
     .addEventListener("click", (evento) => {
       // Se crea un objeto con los datos del/la alumno/a.
       const nuevoDiscente = {
-        nombre: "Feo",
-        edad: 21,
-        curso: "DAW",
+        id: crypto.randomUUID(),
+        nombre: document.getElementById("nombre").value,
+        edad: document.getElementById("edad").value,
+        curso: document.getElementById("curso").selectedOptions[0].value,
       };
-      insertarAlumno(nuevoDiscente, API_ALUMNOS);
-      //¿Hay que actualizar el listado?
+      insertarAlumno(nuevoDiscente, API_ALUMNOS).then(() => {
+        //¿Hay que actualizar el listado?
+        listado_discentes.innerHTML = "";
+        obtenerAlumnos(API_ALUMNOS).then((datos) => {
+          listado_discentes.insertAdjacentHTML(
+            "beforeend",
+            dibujarAlumnos(datos),
+          );
+        });
+      });
     });
 
   document
     .getElementById("tablaDiscentes")
-    .addEventListener("click", (evento) => {});
+    .addEventListener("click", (evento) => {
+      if (evento.target.classList.contains("boton_eliminar")) {
+        eliminarAlumno(
+          evento.target.parentNode.parentNode.id,
+          API_ALUMNOS,
+        ).then((datos) => {
+          listado_discentes.innerHTML = "";
+          obtenerAlumnos(API_ALUMNOS).then((datos) => {
+            listado_discentes.insertAdjacentHTML(
+              "beforeend",
+              dibujarAlumnos(datos),
+            );
+          });
+        });
+      }
+    });
 
   // Se ejecuta la función inicialmente.
-  obtenerAlumnos(API_ALUMNOS);
+  console.log(
+    obtenerAlumnos(API_ALUMNOS).then((datos) => {
+      listado_discentes.insertAdjacentHTML("beforeend", dibujarAlumnos(datos));
+    }),
+  );
 }; // Fin del window.onload.

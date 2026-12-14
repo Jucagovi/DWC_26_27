@@ -40,9 +40,20 @@
         "m2a3b4c5-d6e7-4890-a123-b4567890c002",
         "m3a4b5c6-d7e8-4901-a234-c5678901c003"
       ]
+    },
+    {
+      "id": "c6404bda-dcbe-4e08-9899-e9094685a095",
+      "nombre": "Horrible",
+      "edad": "90",
+      "curso": "1DAM"
+    },
+    {
+      "id": "221e13ed-c1bc-4f87-852e-a7ee78d2c28e",
+      "nombre": "aasdasads",
+      "edad": "54",
+      "curso": "2DAW"
     }
   ],
-
   "modulos": [
     {
       "id": "m1a2b3c4-d5e6-4789-a012-b3456789c001",
