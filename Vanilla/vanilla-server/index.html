@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gestor de Videojuegos</title>
+    <link rel="stylesheet" href="./src/estilo.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Gestor de discentes (feos)</h1>
+    </header>
+    <main>
+      <section id="formularioSeccion">
+        <h2>Agregar un discente</h2>
+        <form id="discentesFormulario">
+          <label for="nombre">Nombre:</label>
+          <input type="text" id="nombre" name="nombre" />
+          <label for="apellidos">Apellidos:</label>
+          <input type="text" id="apellidos" name="apellidos" />
+          <label for="curso">Curso:</label>
+          <select id="curso" name="curso">
+            <option value="">Selecciona un curso</option>
+            <option value="1DAW">Primero DAW</option>
+            <option value="2DAW">Segundo DAW</option>
+            <option value="1DAM">Primero DAM</option>
+            <option value="2DAM">Segundo DAM</option>
+          </select>
+          <input type="button" id="botonGuardar" value="Agregar discente" />
+        </form>
+      </section>
+      <section id="erroresSeccion" class="oculto">
+        <!-- Aquí aparecen los errores. -->
+      </section>
+
+      <section id="tablaSeccion">
+        <h2>Lista de discentes</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Nombre</th>
+              <th>Apellidos</th>
+              <th>Curso</th>
+              <th colspan="2">Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="tablaDiscentes">
+            <!-- Aquí va el listado de discentes. -->
+            <!-- Propuesta de plantilla para cada fila (se puede modificar).
+             <tr>
+              <td>Nombre del discente feo</td>
+              <td>Apellidos feos del discente</td>
+              <td>Curso feo</td>
+              <td>Botón Eliminar</td>
+              <td>Botón Ver</td>
+            </tr>
+             -->
+          </tbody>
+        </table>
+      </section>
+      <h2>Detalle del discente</h2>
+      <section id="detallesSeccion">
+        <!-- Aquí va el detalle del discente seleccionado. -->
+        Detalle del discente seleccionado.
+      </section>
+    </main>
+  </body>
+  <script type="module" src="./src/principal.js"></script>
+</html>

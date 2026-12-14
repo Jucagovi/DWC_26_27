@@ -1,0 +1,66 @@
+{
+  "alumnos": [
+    {
+      "id": "a1f3c8d2-7b45-4e91-9a62-1c8d5f3b2e70",
+      "nombre": "Ana",
+      "edad": 20,
+      "curso": "DAW",
+      "modulos": [
+        "m1a2b3c4-d5e6-4789-a012-b3456789c001",
+        "m2a3b4c5-d6e7-4890-a123-b4567890c002"
+      ]
+    },
+    {
+      "id": "b2e4d9f1-8c56-4a02-b173-2d9e6f4c3a81",
+      "nombre": "Pedro",
+      "edad": 22,
+      "curso": "DAM",
+      "modulos": [
+        "m1a2b3c4-d5e6-4789-a012-b3456789c001",
+        "m3a4b5c6-d7e8-4901-a234-c5678901c003"
+      ]
+    },
+    {
+      "id": "c3f5e0a2-9d67-4b13-8274-3e0f7a5d4b92",
+      "nombre": "Laura",
+      "edad": 19,
+      "curso": "DAW",
+      "modulos": [
+        "m2a3b4c5-d6e7-4890-a123-b4567890c002",
+        "m3a4b5c6-d7e8-4901-a234-c5678901c003"
+      ]
+    },
+    {
+      "id": "d4a6f1b3-0e78-4c24-9385-4f1a8b6e5c03",
+      "nombre": "Carlos",
+      "edad": 21,
+      "curso": "DAM",
+      "modulos": [
+        "m1a2b3c4-d5e6-4789-a012-b3456789c001",
+        "m2a3b4c5-d6e7-4890-a123-b4567890c002",
+        "m3a4b5c6-d7e8-4901-a234-c5678901c003"
+      ]
+    }
+  ],
+
+  "modulos": [
+    {
+      "id": "m1a2b3c4-d5e6-4789-a012-b3456789c001",
+      "nombre": "Programación",
+      "horas": 8,
+      "curso": "DAW"
+    },
+    {
+      "id": "m2a3b4c5-d6e7-4890-a123-b4567890c002",
+      "nombre": "Bases de Datos",
+      "horas": 6,
+      "curso": "DAW"
+    },
+    {
+      "id": "m3a4b5c6-d7e8-4901-a234-c5678901c003",
+      "nombre": "Desarrollo Web en Entorno Cliente",
+      "horas": 6,
+      "curso": "DAW"
+    }
+  ]
+}
