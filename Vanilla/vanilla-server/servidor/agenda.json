@@ -1,0 +1,23 @@
+{
+  "contactos": [],
+  "modulos": [
+    {
+      "id": "m1a2b3c4-d5e6-4789-a012-b3456789c001",
+      "nombre": "Programación",
+      "horas": 8,
+      "curso": "DAW"
+    },
+    {
+      "id": "m2a3b4c5-d6e7-4890-a123-b4567890c002",
+      "nombre": "Bases de Datos",
+      "horas": 6,
+      "curso": "DAW"
+    },
+    {
+      "id": "m3a4b5c6-d7e8-4901-a234-c5678901c003",
+      "nombre": "Desarrollo Web en Entorno Cliente",
+      "horas": 6,
+      "curso": "DAW"
+    }
+  ]
+}

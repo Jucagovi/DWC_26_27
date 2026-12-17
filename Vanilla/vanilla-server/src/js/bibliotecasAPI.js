@@ -60,11 +60,27 @@ const obtenerAlumno = (idAlumno, url) => {
     })
     .then((datos) => {
       // Se muestran los datos por consola.
-      console.log(datos);
+      //console.log(datos.modulos);
       // También se devuelven para ser manejados por otra función.
       return datos;
     });
   return datosAlumno;
 };
 
-export { obtenerAlumnos, obtenerAlumno, eliminarAlumno, insertarAlumno };
+const obtenerModulo = (idModulo, url) => {
+  return fetch(`${url}/${idModulo}`)
+    .then((respuesta) => {
+      return respuesta.json();
+    })
+    .then((datos) => {
+      return datos;
+    });
+};
+
+export {
+  obtenerAlumnos,
+  obtenerAlumno,
+  eliminarAlumno,
+  insertarAlumno,
+  obtenerModulo,
+};

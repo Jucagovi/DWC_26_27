@@ -7,9 +7,14 @@ import {
   obtenerAlumno,
   eliminarAlumno,
   insertarAlumno,
+  obtenerModulo,
 } from "./js/bibliotecasAPI.js";
 
-import { dibujarAlumnos } from "./js/bibliotecasDOM.js";
+import {
+  dibujarAlumnos,
+  dibujarAlumno,
+  dibujarModulo,
+} from "./js/bibliotecasDOM.js";
 
 window.onload = () => {
   // Constantes con los punto de acceso a datos (endpoints).
@@ -18,6 +23,7 @@ window.onload = () => {
 
   // Referencias a reutilizar.
   const listado_discentes = document.getElementById("tablaDiscentes");
+  const detalles_discente = document.getElementById("detallesSeccion");
 
   // Se añaden los eventos.
   document
@@ -58,6 +64,31 @@ window.onload = () => {
             );
           });
         });
+      }
+
+      if (evento.target.classList.contains("boton_detalles")) {
+        obtenerAlumno(evento.target.parentNode.parentNode.id, API_ALUMNOS).then(
+          (datos) => {
+            detalles_discente.innerHTML = "";
+            detalles_discente.insertAdjacentHTML(
+              "beforeend",
+              dibujarAlumno(datos),
+            );
+            Array.isArray && datos.modulos
+              ? datos.modulos.forEach((modulo) => {
+                  obtenerModulo(modulo, API_MODULOS).then((datos) => {
+                    detalles_discente.insertAdjacentHTML(
+                      "beforeend",
+                      dibujarModulo(datos),
+                    );
+                  });
+                })
+              : detalles_discente.insertAdjacentHTML(
+                  "beforeend",
+                  "No hay módulos.",
+                );
+          },
+        );
       }
     });
 

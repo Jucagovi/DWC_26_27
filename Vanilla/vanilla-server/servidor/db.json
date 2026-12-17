@@ -1,16 +1,6 @@
 {
   "alumnos": [
     {
-      "id": "a1f3c8d2-7b45-4e91-9a62-1c8d5f3b2e70",
-      "nombre": "Ana",
-      "edad": 20,
-      "curso": "DAW",
-      "modulos": [
-        "m1a2b3c4-d5e6-4789-a012-b3456789c001",
-        "m2a3b4c5-d6e7-4890-a123-b4567890c002"
-      ]
-    },
-    {
       "id": "b2e4d9f1-8c56-4a02-b173-2d9e6f4c3a81",
       "nombre": "Pedro",
       "edad": 22,
@@ -46,12 +36,6 @@
       "nombre": "Horrible",
       "edad": "90",
       "curso": "1DAM"
-    },
-    {
-      "id": "221e13ed-c1bc-4f87-852e-a7ee78d2c28e",
-      "nombre": "aasdasads",
-      "edad": "54",
-      "curso": "2DAW"
     }
   ],
   "modulos": [
